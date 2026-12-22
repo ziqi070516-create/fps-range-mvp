@@ -1,0 +1,110 @@
+<!doctype html>
+<html lang="zh-CN">
+  <head>
+    <meta charset="UTF-8" />
+    <meta
+      name="viewport"
+      content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no, viewport-fit=cover"
+    />
+    <meta name="apple-mobile-web-app-capable" content="yes" />
+    <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent" />
+    <title>3D FPS 训练场 MVP</title>
+  </head>
+  <body>
+    <div id="app">
+      <canvas id="game-canvas"></canvas>
+
+      <!-- Damage vignette -->
+      <div id="damage-vignette"></div>
+
+      <!-- HUD -->
+      <div id="hud">
+        <!-- Top-left stats -->
+        <div id="stats-panel" class="hud-card">
+          <div class="stat-row">
+            <span class="stat-label">生命值</span>
+            <div class="hp-bar-track">
+              <div id="hp-bar-fill"></div>
+            </div>
+            <span id="hp-value" class="stat-value">100</span>
+          </div>
+          <div class="stat-row">
+            <span class="stat-label">击杀数</span>
+            <span id="kills-value" class="stat-value accent">0</span>
+            <span class="stat-divider">|</span>
+            <span class="stat-label">得分</span>
+            <span id="score-value" class="stat-value accent">0</span>
+          </div>
+        </div>
+
+        <!-- Center crosshair -->
+        <div id="crosshair" aria-hidden="true">
+          <span class="ch-line ch-top"></span>
+          <span class="ch-line ch-bottom"></span>
+          <span class="ch-line ch-left"></span>
+          <span class="ch-line ch-right"></span>
+          <span class="ch-dot"></span>
+        </div>
+
+        <!-- Bottom-right ammo -->
+        <div id="ammo-panel" class="hud-card">
+          <div id="reload-hint">换弹中...</div>
+          <div class="ammo-readout">
+            <span id="ammo-current">30</span>
+            <span class="ammo-sep">/</span>
+            <span id="ammo-max">30</span>
+          </div>
+          <div class="ammo-sub">按 R 键 / 点击换弹</div>
+        </div>
+      </div>
+
+      <!-- Touch Controls for iPad / Tablet / Mobile -->
+      <div id="touch-controls" class="hidden">
+        <div id="look-zone"></div>
+
+        <button id="btn-pause" type="button" aria-label="暂停">⏸ 暂停</button>
+
+        <div id="joystick-zone">
+          <div id="joystick-base">
+            <div id="joystick-knob"></div>
+          </div>
+        </div>
+
+        <div id="touch-actions">
+          <button id="btn-reload" class="touch-btn secondary" type="button">换弹</button>
+          <button id="btn-jump" class="touch-btn secondary" type="button">跳跃</button>
+          <button id="btn-fire" class="touch-btn primary" type="button">开火</button>
+        </div>
+      </div>
+
+      <!-- Start / Pause / Game Over overlay -->
+      <div id="menu-overlay">
+        <div class="menu-card">
+          <div class="menu-badge">TRAINING RANGE MVP</div>
+          <h1 id="menu-title">3D 靶场射击训练</h1>
+          <p id="menu-subtitle">
+            在室内训练场中移动并摧毁红色移动标靶。注意保持距离，避免被近身扣血。
+          </p>
+
+          <div id="menu-stats" class="menu-stats hidden">
+            <div>最终击杀: <strong id="final-kills">0</strong></div>
+            <div>最终得分: <strong id="final-score">0</strong></div>
+          </div>
+
+          <button id="start-btn" type="button">点击开始游戏</button>
+
+          <div class="controls-grid">
+            <div><kbd>W A S D</kbd> / 左摇杆 移动</div>
+            <div><kbd>Shift</kbd> / 推满摇杆 冲刺</div>
+            <div><kbd>Space</kbd> / 跳跃键 跳跃</div>
+            <div><kbd>鼠标</kbd> / 右屏滑动 瞄准</div>
+            <div><kbd>左键</kbd> / 开火键 射击</div>
+            <div><kbd>R</kbd> / 换弹键 换弹</div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <script type="module" src="/src/main.ts"></script>
+  </body>
+</html>
